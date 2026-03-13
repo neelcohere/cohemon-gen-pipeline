@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Env files
+.env
+
+# Pipeline cache and output
+.cache/
+output/
+
+# Fixture photos (user-provided images)
+cohemon_gen_pipeline/data_sources/fixtures/photos/*
+!cohemon_gen_pipeline/data_sources/fixtures/photos/.gitkeep
+
+# Cursor
+.cursorignore
