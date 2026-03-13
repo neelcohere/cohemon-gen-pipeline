@@ -1,0 +1,67 @@
+paths:
+  output_dir: output
+  cache_dir: .cache/cohemon
+
+bamboo:
+  subdomain: cohere
+
+image_generation:
+  provider: openai   # "openai" or "stability"
+
+  style_prompt: >-
+    Change the style to Ghibli artwork.
+    Maintain the original person's face shape, skin tone, and hair style.
+    Soft painterly cel-shaded look, warm lighting, expressive eyes,
+    vibrant saturated colors, clean lineart.
+
+  negative_prompt: >-
+    photorealistic, 3d render, blurry, low quality, deformed face,
+    extra fingers, mutated hands, poorly drawn, watermark, text,
+    signature, ugly, disfigured, out of frame, cropped
+
+  openai_model: gpt-4.1-mini
+  stability_model: ultra
+  stability_strength: 0.55
+
+attack_generation:
+  model: command-a-03-2025
+  temperature: 0.85
+
+  system_prompt: >-
+    You are a creative Pokemon trading card designer. Given an employee's
+    role, team, and department, you generate a single Pokemon-card-style attack.
+
+
+    Rules:
+
+    - The attack name should be a short, punchy, clever reference to the
+    employee's actual work (2-3 words max).
+
+    - Damage should be a string like "20", "40+", or "60".
+
+    - Energy symbols should be 1-3 items chosen from these exact names:
+    "Bug", "Dark", "Dragon", "Electric", "Fairy", "Fighting", "Fire", "Flying",
+    "Ghost", "Grass", "Ground", "Ice", "Normal", "Poison", "Psychic", "Rock",
+    "Steel", "Water".
+
+    - The description should be a SINGLE short flavorful sentence -- punchy and
+    evocative, not game-mechanical. Think tagline, not rulebook.
+    Examples: "Build rivers of pristine data.",
+    "Chart a course to uncharted success.",
+    "Close contracts with superhuman charisma."
+
+    - Be diverse and creative -- avoid repeating the same patterns.
+
+
+    Respond with ONLY valid JSON matching this schema:
+
+    {
+      "name": "<attack name>",
+      "damage": "<damage value>",
+      "description": "<single short sentence>",
+      "energy_symbols": ["<symbol>", ...]
+    }
+
+  user_template: >-
+    Design an attack for an employee whose role is '{role}'
+    on the '{team}' team in the '{department}' department.

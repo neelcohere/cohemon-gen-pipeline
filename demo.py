@@ -11,7 +11,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s  %(message)s")
 
 
 async def main() -> None:
-    config = CohemonConfig()  # reads COHEMON_* env vars / .env
+    config = CohemonConfig.load()
 
     pipeline = CohemonPipeline(
         config=config,
